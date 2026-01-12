@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShopZone | Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">ShopZone</div>
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="mobiles.html">Mobiles</a>
+        <a href="laptops.html">Laptops</a>
+        <a href="headphones.html">Headphones</a>
+        <a href="watches.html">Watches</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<!-- TITLE -->
+<section class="hero">
+    <h1>Your Cart</h1>
+    <p>Review your selected items</p>
+</section>
+
+<!-- CART ITEMS -->
+<main class="products">
+    <div class="product-grid">
+
+        <!-- ITEM 1 -->
+        <div class="product">
+            <img src="images/mobile1.jpg" alt="Mobile">
+            <h3>Smart Phone</h3>
+            <p data-price="55000">Rs 55,000</p>
+            <button class="btn remove-btn">Remove</button>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="product">
+            <img src="images/laptop1.jpg" alt="Laptop">
+            <h3>Laptop</h3>
+            <p data-price="120000">Rs 120,000</p>
+            <button class="btn remove-btn">Remove</button>
+        </div>
+
+    </div>
+
+    <!-- TOTAL -->
+    <div style="text-align:center; margin-top:30px;">
+        <h2>Total: Rs <span id="total">0</span></h2>
+        <button class="btn">Proceed to Checkout</button>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 ShopZone | University Project</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+    function calculateTotal() {
+        let total = 0;
+        document.querySelectorAll(".product p[data-price]").forEach(item => {
+            total += parseInt(item.dataset.price);
+        });
+        document.getElementById("total").innerText = total;
+    }
+
+    document.querySelectorAll(".remove-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            button.parentElement.remove();
+            calculateTotal();
+        });
+    });
+
+    // Initial calculation
+    calculateTotal();
+</script>
+
+</body>
+</html>
